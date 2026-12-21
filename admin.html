@@ -1,0 +1,16 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="img/favicon.png"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600&family=Unbounded:wght@800&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' blob: data: https://raw.githubusercontent.com; connect-src https://api.github.com">
+<meta name="robots" content="noindex"><title>Admin</title></head><body><main>
+<form id="login" class="panel glass"><h2>Accesso admin</h2>
+<label>Utente GitHub<input id="owner" required></label>
+<label>Repository<input id="repo" required></label>
+<label>Token<input id="token" type="password" required autocomplete="off"></label>
+<button class="btn main">Entra</button></form>
+<div id="app" hidden>
+<form id="up" class="panel glass"><h2>Carica foto</h2>
+<input id="files" type="file" accept="image/*" multiple required>
+<input id="title" placeholder="Titolo (facoltativo)"><input id="cat" placeholder="Categoria, es. Ritratti">
+<button class="btn main">Pubblica foto</button><button type="button" class="btn" id="out">Esci</button></form>
+<div id="list" class="panel glass"></div></div>
+<p id="msg" class="panel glass" role="status" hidden></p>
+</main><script src="admin.js"></script></body></html>

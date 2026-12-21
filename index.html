@@ -1,0 +1,42 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="img/favicon.png"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600&family=Unbounded:wght@800&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css">
+<title>Portfolio fotografico</title></head><body>
+<nav class="glass"><img src="img/favicon.png" alt=""><b data-name></b><a href="#foto">Foto</a><a href="#contatti">Contatti</a></nav>
+<main>
+<header>
+<img class="s" src="img/cube.webp" alt="" style="left:2%;top:8%">
+<img class="s" src="img/ring.webp" alt="" style="right:3%;top:4%;animation-delay:-3s">
+<img class="s" src="img/cyl.webp" alt="" style="left:8%;bottom:3%;animation-delay:-5s">
+<img class="s" src="img/pill.webp" alt="" style="right:10%;bottom:4%;animation-delay:-7s">
+<div class="glass"><h1 data-name></h1><p id="tag"></p></div>
+</header>
+<div id="foto"><div id="filters"></div><div id="grid"></div></div>
+<section id="contatti" class="glass"><p id="about"></p><p><a class="btn main" id="mail">Scrivimi</a> <a class="btn" id="ig" target="_blank" rel="noopener">Instagram</a></p></section>
+</main>
+<dialog id="box"><img id="big" alt=""><p id="cap"></p><button class="btn" id="prev">Precedente</button> <button class="btn" id="close">Chiudi</button> <button class="btn" id="next">Successiva</button></dialog>
+<script src="config.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+document.title=SITE.name+" | Fotografie";
+document.querySelectorAll("[data-name]").forEach(e=>e.textContent=SITE.name);
+$("#tag").textContent=SITE.tagline;$("#about").textContent=SITE.about;
+$("#mail").href="mailto:"+SITE.email;$("#ig").href=SITE.instagram;
+let all=[],view=[],i=0;
+const el=(t,p={})=>Object.assign(document.createElement(t),p);
+function draw(cat){
+  view=cat?all.filter(p=>p.cat===cat):all;
+  $("#grid").replaceChildren(...view.map((p,n)=>{
+    const b=el("button",{className:"ph glass",onclick:()=>{show(n);$("#box").showModal()}});
+    b.append(el("img",{src:p.thumb,alt:p.title||"Fotografia",loading:"lazy",width:p.w,height:p.h}));
+    if(p.title)b.append(el("span",{textContent:p.title}));
+    return b}));
+  if(!view.length)$("#grid").append(el("p",{textContent:"Le prime foto arrivano presto."}));
+  [...$("#filters").children].forEach(b=>b.classList.toggle("on",b.value===cat));
+}
+function show(n){i=(n+view.length)%view.length;$("#big").src=view[i].src;$("#cap").textContent=view[i].title}
+$("#prev").onclick=()=>show(i-1);$("#next").onclick=()=>show(i+1);$("#close").onclick=()=>$("#box").close();
+$("#box").onkeydown=e=>{if(e.key==="ArrowLeft")show(i-1);if(e.key==="ArrowRight")show(i+1)};
+fetch("photos.json",{cache:"no-cache"}).then(r=>r.json()).then(d=>{
+  all=d;const cats=[...new Set(d.map(p=>p.cat).filter(Boolean))];
+  if(cats.length)$("#filters").append(...["",...cats].map(c=>el("button",{className:"btn",value:c,textContent:c||"Tutte",onclick:()=>draw(c)})));
+  draw("")}).catch(()=>$("#grid").textContent="Non riesco a caricare le foto. Ricarica la pagina.");
+</script></body></html>
