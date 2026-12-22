@@ -1,7 +1,7 @@
 window.SITE = {
   name: "Lorenzo Righi",
-  tagline: "Fotografie di paesaggi",
-  about: "Qui puoi trovare alcune delle mie foto",
+  tagline: "Ciò che mi attira lo catturo",
+  about: "Se vuoi puoi scrivermi direttamente",
   email: "lorenzorighi2005@gmail.com",
-  instagram: "https://instagram.com/tuonome"
+  instagram: "https://www.instagram.com/lorenzo_righii/"
 };
